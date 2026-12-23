@@ -1,11 +1,1 @@
-'use client'
-
-interface DownloadButtonProps {
-    className?: string
-}
-
-export const CV = ({ className }: DownloadButtonProps) => {
-    return (
-        <div>CV Content</div>
-    )
-}
+export const CV = () => <div>CV Content</div>

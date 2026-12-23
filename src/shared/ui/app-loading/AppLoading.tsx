@@ -3,8 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { useTranslations } from 'next-intl'
 import styles from './AppLoading.module.scss'
-import { ASCII_LOGO } from '@_shared/model/constants'
-import { classNames } from '@_shared/lib/classNames/classNames'
+import { classNames } from '@_shared/lib/classNames'
 
 const BOOT_LINES = [
     { delay: 0, text: 'BIOS v2.4.1  ·  VOID SYSTEMS INC.' },
@@ -18,10 +17,11 @@ const BOOT_LINES = [
 ]
 
 interface AppLoadingProps {
+    logo: string
     onDone: () => void
 }
 
-export const AppLoading = ({ onDone }: AppLoadingProps) => {
+export const AppLoading = ({ onDone, logo }: AppLoadingProps) => {
     const t = useTranslations('loading')
     const [phase, setPhase] = useState<'crt' | 'boot' | 'bar' | 'exit'>('crt')
     const [lines, setLines] = useState<string[]>([])
@@ -76,13 +76,12 @@ export const AppLoading = ({ onDone }: AppLoadingProps) => {
         return () => window.removeEventListener('keydown', h)
     }, [finish])
 
-    const filled = Math.round((barPct / 100) * 32)
     const isExiting = phase === 'exit'
 
     return (
         <button type="button" onClick={finish} className={classNames(styles.root, {[styles.exiting]: isExiting})}>
             <div className={classNames(styles.screen, {[styles.crt]: phase === 'crt'}, [])}>
-                <pre className={`ascii-logo ${styles.logo}`}>{ASCII_LOGO}</pre>
+                <pre className={`ascii-logo ${styles.logo}`}>{logo}</pre>
 
                 <div className={styles.lines}>
                     {lines.map((line) => (

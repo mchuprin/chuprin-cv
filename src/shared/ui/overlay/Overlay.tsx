@@ -1,7 +1,7 @@
 'use client'
 import { ReactNode, useEffect } from 'react'
 import { createPortal } from 'react-dom'
-import { classNames } from '@_shared/lib/classNames/classNames'
+import { classNames } from '@_shared/lib/classNames'
 import styles from './Overlay.module.scss'
 
 interface OverlayProps {

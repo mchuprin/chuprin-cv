@@ -1,18 +1,16 @@
 'use client'
-import Projects from '@_entities/projects'
-import Skills from '@_entities/skills'
-import Whoami from '@_entities/whoami'
-import Experience from '@_entities/experience'
-import Help from '@_entities/help'
-import Contact from '@_entities/contact'
-import { useActiveComponents } from '@_shared/lib/contexts/activeComponents'
+import { Projects } from '@_entities/projects'
+import { Skills } from '@_entities/skills'
+import { Whoami } from '@_entities/whoami'
+import { Experience } from '@_entities/experience'
+import { Contact } from '@_entities/contact'
+import { SECTION_KEYS, useActiveComponents, type SectionKey } from '@_entities/section'
 import { ComponentType, useRef, useEffect } from 'react'
 import styles from './MainPage.module.scss'
-import { SectionKey } from '@_shared/model/types'
-import { SECTION_KEYS } from '@_shared/model/constants'
 import { CV } from '@_entities/cv'
-import { UnknownCommand } from '@_entities/unknown-command'
-import { classNames } from '@_shared/lib/classNames/classNames'
+import { Help, UnknownCommand } from '@_features/terminal'
+import { DownloadButton } from '@_features/download-cv'
+import { classNames } from '@_shared/lib/classNames'
 
 interface MainPageProps {
     className?: string
@@ -23,7 +21,9 @@ const componentsMap: Record<Exclude<SectionKey, 'unknown'>, ComponentType> = {
     [SECTION_KEYS.PROJECTS]: Projects,
     [SECTION_KEYS.EXPERIENCE]: Experience,
     [SECTION_KEYS.SKILLS]: Skills,
-    [SECTION_KEYS.CONTACT]: Contact,
+    [SECTION_KEYS.CONTACT]: () => (
+        <Contact renderDownload={(className) => <DownloadButton className={className} />} />
+    ),
     [SECTION_KEYS.HELP]: Help,
     [SECTION_KEYS.CV]: CV
 }

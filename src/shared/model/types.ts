@@ -1,3 +1,11 @@
-export type { SectionKey } from './constants'
+import type { routing } from '../config'
+import type messages from '../config/i18n/messages/en.json'
 
-export type Locale = 'ru' | 'en'
+export type Locale = (typeof routing.locales)[number]
+
+declare module 'next-intl' {
+    interface AppConfig {
+        Locale: Locale
+        Messages: typeof messages
+    }
+}

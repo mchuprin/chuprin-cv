@@ -1,5 +1,5 @@
 'use client'
-import { classNames } from '@_shared/lib/classNames/classNames'
+import { classNames } from '@_shared/lib/classNames'
 import styles from './Navlink.module.scss'
 
 type NavlinkVariant = 'vertical' | 'horizontal'

@@ -1,14 +1,7 @@
 import { ImageResponse } from 'next/og'
-import { routing } from '@_shared/config/i18n/routing'
+import { OG_IMAGE } from '@_shared/model'
 
-export const alt = 'Maksim Chuprin — Frontend Developer'
-export const size = { width: 1200, height: 630 }
-export const contentType = 'image/png'
 export const dynamic = 'force-static'
-
-export function generateStaticParams() {
-    return routing.locales.map((locale) => ({ locale }))
-}
 
 const COLORS = {
     background: '#0a0a0f',
@@ -25,7 +18,7 @@ const COLORS = {
 }
 
 // Latin-only text: the default ImageResponse font has no guaranteed Cyrillic support
-export default function Image() {
+export function GET() {
     return new ImageResponse(
         (
             <div
@@ -94,6 +87,6 @@ export default function Image() {
                 </div>
             </div>
         ),
-        size
+        { width: OG_IMAGE.width, height: OG_IMAGE.height }
     )
 }

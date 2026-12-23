@@ -1,1 +1,1 @@
-export { TerminalSection as default } from './TerminalSection'
+export { TerminalSection } from './TerminalSection'

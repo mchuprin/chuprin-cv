@@ -1,15 +1,16 @@
-import { classNames } from '@_shared/lib/classNames/classNames'
-import TerminalSection from '@_shared/ui/terminal-section'
+import { classNames } from '@_shared/lib/classNames'
+import { TerminalSection } from '@_shared/ui/terminal-section'
 import { Button } from '@_shared/ui/button'
 import styles from './Contact.module.scss'
 import { CONTACT_LINKS } from '../model/constants'
-import { DownloadButton } from '@_entities/cv'
+import type { ReactNode } from 'react'
 
 interface ContactProps {
     className?: string
+    renderDownload?: (className: string) => ReactNode
 }
 
-export const Contact = ({ className }: ContactProps) => {
+export const Contact = ({ className, renderDownload }: ContactProps) => {
     return (
         <div className={classNames('t-content', {}, [className])}>
             <TerminalSection text="contact">
@@ -38,7 +39,7 @@ export const Contact = ({ className }: ContactProps) => {
                         ))}
                     </div>
 
-                    <DownloadButton className={styles.download} />
+                    {renderDownload?.(styles.download)}
                 </div>
             </TerminalSection>
         </div>

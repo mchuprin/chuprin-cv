@@ -1,8 +1,7 @@
 'use client'
-import { classNames } from '@_shared/lib/classNames/classNames'
-import Navlink from '@_shared/ui/navlink'
-import { useActiveComponents } from '@_shared/lib/contexts/activeComponents'
-import { SECTIONS } from '@_shared/model/constants'
+import { classNames } from '@_shared/lib/classNames'
+import { Navlink } from '@_shared/ui/navlink'
+import { SECTIONS, useActiveComponents } from '@_entities/section'
 import styles from './HorizontalTabs.module.scss'
 import { ICONS } from '../model/constants'
 

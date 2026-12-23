@@ -1,8 +1,17 @@
 'use client'
+import { useSyncExternalStore } from 'react'
 import { useTranslations } from 'next-intl'
-import { useActiveComponents } from '@_shared/lib/contexts/activeComponents'
+import { useActiveComponents } from '@_entities/section'
 import styles from './Footer.module.scss'
-import { classNames } from '@_shared/lib/classNames/classNames'
+import { classNames } from '@_shared/lib/classNames'
+
+function subscribe() {
+    return () => {}
+}
+
+function getTimeZone() {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone
+}
 
 interface FooterProps {
     className?: string
@@ -11,7 +20,7 @@ interface FooterProps {
 export const Footer = ({ className }: FooterProps) => {
     const { lastSection } = useActiveComponents()
     const t = useTranslations('footer')
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone
+    const tz = useSyncExternalStore(subscribe, getTimeZone, () => '')
 
     return (
         <footer className={classNames(styles.footer, {}, [className])}>

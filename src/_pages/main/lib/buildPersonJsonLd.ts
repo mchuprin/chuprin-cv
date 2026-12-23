@@ -2,8 +2,7 @@ import { INFO } from '@_entities/whoami'
 import { CONTACT_LINKS } from '@_entities/contact'
 import { EXPERIENCE_DATA } from '@_entities/experience'
 import { SKILLS_DATA } from '@_entities/skills'
-import { SITE_URL } from '@_shared/model/constants'
-import type { Locale } from '@_shared/model/types'
+import { SITE_URL, type Locale } from '@_shared/model'
 
 export function buildPersonJsonLd(locale: Locale) {
     const isEn = locale === 'en'

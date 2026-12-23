@@ -1,17 +1,17 @@
-import { classNames } from '@_shared/lib/classNames/classNames'
-import TerminalSection from '@_shared/ui/terminal-section'
+import { classNames } from '@_shared/lib/classNames'
+import { TerminalSection } from '@_shared/ui/terminal-section'
 import { Card } from '@_shared/ui/card'
 import { Button } from '@_shared/ui/button'
 import { PROJECTS } from '../model/constants'
 import styles from './Projects.module.scss'
-import { type Locale, useLocale } from 'next-intl'
+import { useLocale } from 'next-intl'
 
 interface ProjectsProps {
     className?: string
 }
 
 export const Projects = ({ className }: ProjectsProps) => {
-    const locale = useLocale() as Locale
+    const locale = useLocale()
 
     return (
         <div className={classNames('t-content', {}, [className])}>

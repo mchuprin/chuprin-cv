@@ -1,1 +1,1 @@
-export { Navlink as default } from './Navlink'
+export { Navlink } from './Navlink'

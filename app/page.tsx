@@ -1,5 +1,6 @@
-import {redirect} from 'next/navigation';
+import { redirect } from 'next/navigation'
+import { routing } from '@_shared/config'
 
 export default function RootPage() {
-    redirect('/ru');
+    redirect(`/${routing.defaultLocale}`)
 }

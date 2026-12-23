@@ -1,12 +1,12 @@
-import { ActiveComponentsProvider } from "@_shared/lib/contexts/activeComponents/activeComponentsContext";
-import { PaletteProvider } from "@_shared/lib/contexts/palette";
-import { NextIntlClientProvider } from "next-intl";
+import { ActiveComponentsProvider } from "@_entities/section";
+import { PaletteProvider } from "@_shared/lib/contexts";
+import { NextIntlClientProvider, type Locale, type Messages } from "next-intl";
 import { ReactNode } from "react";
 
 interface AppProvidersProps {
     children: ReactNode
-    locale: string
-    messages: Record<string, string>
+    locale: Locale
+    messages: Messages
 }
 
 export const AppProviders = ({ children, locale, messages }: AppProvidersProps) => {

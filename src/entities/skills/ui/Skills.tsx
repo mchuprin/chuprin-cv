@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
-import { classNames } from '@_shared/lib/classNames/classNames'
-import TerminalSection from '@_shared/ui/terminal-section'
+import { classNames } from '@_shared/lib/classNames'
+import { TerminalSection } from '@_shared/ui/terminal-section'
 import { SKILLS_DATA } from '../model/constants'
 
 interface SkillsProps {

@@ -1,13 +1,13 @@
 'use client'
 import { usePathname, useRouter } from 'next/navigation'
-import { routing } from '@_shared/config/i18n/routing'
+import { useLocale } from 'next-intl'
 import { Button } from '@_shared/ui/button'
 
 export const LocaleSwitcher = () => {
     const pathname = usePathname()
     const router = useRouter()
 
-    const currentLocale = pathname.split('/')[1] || routing.defaultLocale
+    const currentLocale = useLocale()
     const nextLocale = currentLocale === 'ru' ? 'en' : 'ru'
 
     const switchLocale = () => {

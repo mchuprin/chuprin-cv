@@ -1,23 +1,14 @@
 'use client'
-import { SectionKey } from '@_shared/model/types'
-import { commandPatterns, clearPattern, SECTION_KEYS } from '@_shared/model/constants'
 import { createContext, ReactNode, useCallback, useContext, useRef, useState, useId } from 'react'
-import { useBreakpoint } from '@_shared/lib/hooks'
-
-export interface Section {
-    id: string
-    name: SectionKey
-    command?: string
-}
+import { SECTION_KEYS } from './constants'
+import type { Section, SectionKey } from './types'
 
 interface ActiveComponentsContextType {
     sections: Section[]
     lastSection: SectionKey | ''
     addSection: (name: SectionKey) => void
     addUnknownCommand: (command: string) => void
-    setLastSection: (section: SectionKey) => void
     selectSection: (section: SectionKey) => void
-    processCommand: (command: string) => void
     clear: () => void
 }
 
@@ -26,9 +17,7 @@ const ActiveComponentsContext = createContext<ActiveComponentsContextType>({
     lastSection: '',
     addSection: () => {},
     addUnknownCommand: () => {},
-    setLastSection: () => {},
     selectSection: () => {},
-    processCommand: () => {},
     clear: () => {}
 })
 
@@ -48,61 +37,35 @@ export function ActiveComponentsProvider({ children }: ActiveComponentsProviderP
     ])
     const [lastSection, setLastSection] = useState<SectionKey | ''>(SECTION_KEYS.WHOAMI)
 
-    const { isDesktop } = useBreakpoint()
-
     const selectSection = useCallback(
         (name: SectionKey) => {
             setSections([{ id: generateId(), name }])
             setLastSection(name)
         },
-        [setSections, setLastSection, generateId]
+        [generateId]
     )
 
     const addSection = useCallback(
         (name: SectionKey) => {
-            if (name !== lastSection) {
-                setSections((prev) => [...prev, { id: generateId(), name }])
-                setLastSection(name)
-            }
-        },
-        [generateId, lastSection]
-    )
-
-    const addUnknownCommand = useCallback(
-        (command: string) => {
-            setSections((prev) => [...prev, { id: generateId(), name: 'unknown', command }])
+            const id = generateId()
+            setSections((prev) => [...prev, { id, name }])
+            setLastSection(name)
         },
         [generateId]
     )
 
+    const addUnknownCommand = useCallback(
+        (command: string) => {
+            const id = generateId()
+            setSections((prev) => [...prev, { id, name: 'unknown', command }])
+        },
+        [generateId]
+    )
 
     const clear = useCallback(() => {
         setLastSection('')
         setSections([{ id: generateId(), name: 'help' }])
     }, [generateId])
-
-    const processCommand = useCallback(
-        (raw: string) => {
-            const cmd = raw.trim().toLowerCase()
-
-            if (clearPattern.test(cmd)) {
-                return clear()
-            }
-
-            const match = commandPatterns.find(({ pattern }) => pattern.test(cmd))
-
-            if (match) {
-                if (isDesktop) {
-                    addSection(match.name)
-                } else {
-                    selectSection(match.name)
-                }
-            } else {
-                addUnknownCommand(cmd)
-            }
-        },
-        [addSection, addUnknownCommand, clear, isDesktop, selectSection]
-    )
 
     return (
         <ActiveComponentsContext.Provider
@@ -111,9 +74,7 @@ export function ActiveComponentsProvider({ children }: ActiveComponentsProviderP
                 lastSection,
                 addSection,
                 addUnknownCommand,
-                setLastSection,
                 selectSection,
-                processCommand,
                 clear
             }}
         >

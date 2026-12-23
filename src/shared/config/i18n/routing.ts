@@ -6,5 +6,3 @@ export const routing = defineRouting({
     localePrefix: 'always',
     localeDetection: false,
 })
-
-export type Locale = (typeof routing.locales)[number]

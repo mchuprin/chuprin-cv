@@ -10,9 +10,6 @@
         "history": "история",
         "clear": "очистить терминал"
     },
-    "terminal": {
-        "placeholder": "введите команду..."
-    },
     "skills": {
         "categories": {
             "Frontend": "Frontend",
@@ -24,16 +21,6 @@
     },
     "help": {
         "title": "Доступные команды",
-        "commands": {
-            "whoami": "whoami",
-            "projects": "projects",
-            "skills": "skills",
-            "experience": "experience",
-            "contact": "contact",
-            "help": "help",
-            "cv": "fetch cv",
-            "clear": "clear"
-        },
         "commandsDesc": {
             "whoami": "Обо мне",
             "projects": "Мои проекты",

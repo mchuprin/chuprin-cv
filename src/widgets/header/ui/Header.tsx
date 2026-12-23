@@ -1,13 +1,13 @@
 'use client'
 import { useState, useEffect } from 'react'
-import { classNames } from '@_shared/lib/classNames/classNames'
+import { classNames } from '@_shared/lib/classNames'
 import { LocaleSwitcher } from '@_features/locale-switcher'
 import { Button } from '@_shared/ui/button'
-import { usePalette } from '@_shared/lib/contexts/palette'
-import { ASCII_LOGO } from '@_shared/model/constants'
+import { usePalette } from '@_shared/lib/contexts'
 import styles from './Header.module.scss'
 
 interface HeaderProps {
+    logo: string
     className?: string
 }
 
@@ -25,7 +25,7 @@ const formatTime = () =>
         })
         .replace(/\//g, '-')
 
-export const Header = ({ className }: HeaderProps) => {
+export const Header = ({ className, logo }: HeaderProps) => {
     const { open } = usePalette()
     const [time, setTime] = useState(formatTime)
 
@@ -42,7 +42,7 @@ export const Header = ({ className }: HeaderProps) => {
                 <span className={`${styles.dot} ${styles.dot_green}`} />
             </div>
 
-            <pre className={`ascii-logo ${styles.logo}`}>{ASCII_LOGO}</pre>
+            <pre className={`ascii-logo ${styles.logo}`}>{logo}</pre>
 
             <div className={styles.right}>
                 <LocaleSwitcher />

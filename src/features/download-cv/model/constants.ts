@@ -1,5 +1,4 @@
-import { Locale } from '@_shared/model/types'
-import { BASE_PATH } from '@_shared/model/constants'
+import { BASE_PATH, type Locale } from '@_shared/model'
 import type { CvFile } from './types'
 
 export const CV_FILES: Record<Locale, CvFile> = {

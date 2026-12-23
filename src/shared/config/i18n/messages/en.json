@@ -10,9 +10,6 @@
         "history": "history",
         "clear": "clear terminal"
     },
-    "terminal": {
-        "placeholder": "type a command..."
-    },
     "skills": {
         "categories": {
             "Frontend": "Frontend",
@@ -24,16 +21,6 @@
     },
     "help": {
         "title": "Available commands",
-        "commands": {
-            "whoami": "whoami",
-            "projects": "projects",
-            "skills": "skills",
-            "experience": "experience",
-            "contact": "contact",
-            "help": "help",
-            "cv": "fetch cv",
-            "clear": "clear"
-        },
         "commandsDesc": {
             "whoami": "About me",
             "projects": "View my work",

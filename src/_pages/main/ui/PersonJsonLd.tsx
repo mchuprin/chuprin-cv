@@ -1,4 +1,4 @@
-import type { Locale } from '@_shared/model/types'
+import type { Locale } from '@_shared/model'
 import { buildPersonJsonLd } from '../lib/buildPersonJsonLd'
 
 interface PersonJsonLdProps {

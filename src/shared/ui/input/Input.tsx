@@ -1,77 +1,39 @@
 'use client'
-import { classNames } from '@_shared/lib/classNames/classNames'
+import { classNames } from '@_shared/lib/classNames'
 import styles from './Input.module.scss'
-import { useEffect, useRef } from 'react'
 import { useCustomCursor } from '@_shared/lib/hooks'
 import { useTranslations } from 'next-intl'
 
 interface InputProps {
     value: string
-    onChange: (value: string, cursorPos: number) => void
+    onChange: (value: string) => void
     onKeyDown?: (event: React.KeyboardEvent<HTMLInputElement>) => void
+    autoFocus?: boolean
     placeholder?: string
     className?: string
 }
 
-export const Input = ({ value, onChange, onKeyDown, placeholder = '', className }: InputProps) => {
-    const inputRef = useRef<HTMLInputElement>(null)
-    const isUserInput = useRef(false)
+export const Input = ({ value, onChange, onKeyDown, placeholder, className, autoFocus }: InputProps) => {
     const t = useTranslations('input')
-    const placeholderText = placeholder || t('placeholder')
-
-    const { measureRef, caretLeft, cursorPos, setCursorPos } = useCustomCursor({
-        inputRef,
-        value
-    })
-
-    const handleOnChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        isUserInput.current = true
-        const newPos = event.target.selectionStart ?? event.target.value.length
-        setCursorPos(newPos)
-        onChange(event.target.value, newPos)
-    }
-
-    const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-        if (event.key === 'ArrowLeft') {
-            event.preventDefault()
-            setCursorPos((prev) => Math.max(0, prev - 1))
-            return
-        }
-
-        if (event.key === 'ArrowRight') {
-            event.preventDefault()
-            setCursorPos((prev) => Math.min(value.length, prev + 1))
-            return
-        }
-
-        onKeyDown?.(event)
-    }
-
-    useEffect(() => {
-        if (!isUserInput.current) {
-            setCursorPos(value.length)
-        }
-        isUserInput.current = false
-    }, [value, setCursorPos])
+    const { inputRef, measureRef, caretRef, syncCursor } = useCustomCursor(value)
 
     return (
-        <div
-            className={classNames(styles.inputWrapper, {}, [className])}
-            style={{ '--caret-left': `${caretLeft}px` } as React.CSSProperties}
-        >
-            <span ref={measureRef} className={styles.measure}>
-                {value.slice(0, cursorPos)}
-            </span>
-            <span className={styles.inputDisplay}>{value}</span>
-            <span className={styles.caret} />
-            {!value && <span className={styles.placeholder}>{placeholderText}</span>}
+        <div className={classNames(styles.inputWrapper, {}, [className])}>
             <input
                 ref={inputRef}
+                autoFocus={autoFocus}
+                aria-label={t('placeholder')}
+                placeholder={placeholder || t('placeholder')}
                 value={value}
-                onChange={handleOnChange}
+                onChange={(event) => onChange(event.target.value)}
+                onSelect={syncCursor}
+                onScroll={syncCursor}
+                onFocus={syncCursor}
                 className={styles.input}
-                onKeyDown={handleKeyDown}
+                onKeyDown={onKeyDown}
             />
+            <span aria-hidden="true" ref={measureRef} className={styles.measure} />
+            <span aria-hidden="true" ref={caretRef} className={styles.caret} />
         </div>
     )
 }

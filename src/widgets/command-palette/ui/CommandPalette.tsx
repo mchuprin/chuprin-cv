@@ -1,105 +1,109 @@
 'use client'
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import { useTranslations } from 'next-intl'
 import { Overlay } from '@_shared/ui/overlay'
-import Input from '@_shared/ui/input'
-import { AVAILABLE_COMMANDS } from '@_shared/model/constants'
-import { SectionKey } from '@_shared/model/types'
-import { useActiveComponents } from '@_shared/lib/contexts/activeComponents'
-import { usePalette } from '@_shared/lib/contexts/palette'
+import { Input } from '@_shared/ui/input'
+import { filterCommands, useProcessCommand } from '@_features/terminal'
+import { useBreakpoint } from '@_shared/lib/hooks'
+import { usePalette } from '@_shared/lib/contexts'
 import styles from './CommandPalette.module.scss'
 
 export const CommandPalette = () => {
     const { isOpen, toggle, close } = usePalette()
-    const { addSection } = useActiveComponents()
-    const t = useTranslations('help')
-    const [command, setCommand] = useState('')
-    const [activeIndex, setActiveIndex] = useState(-1)
+    const { isDesktop } = useBreakpoint()
 
     useEffect(() => {
+        if (!isDesktop) {
+            close()
+            return
+        }
         const handleKey = (e: KeyboardEvent) => {
-            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
                 e.preventDefault()
                 toggle()
+            } else if (e.key === 'Escape') {
+                close()
             }
         }
         window.addEventListener('keydown', handleKey)
         return () => window.removeEventListener('keydown', handleKey)
-    }, [toggle])
+    }, [isDesktop, toggle, close])
 
-    const onCloseDialog = useCallback(() => {
-        close()
-        setCommand('')
-        setActiveIndex(-1)
-    }, [close])
+    return isDesktop && isOpen ? <PaletteDialog /> : null
+}
 
-    const handleSelect = useCallback(
-        (cmd: SectionKey) => {
-            addSection(cmd)
-            onCloseDialog()
-        },
-        [addSection, onCloseDialog]
-    )
+function PaletteDialog() {
+    const { close } = usePalette()
+    const processCommand = useProcessCommand()
+    const t = useTranslations('help')
+    const [command, setCommand] = useState('')
+    const [activeIndex, setActiveIndex] = useState(0)
+    const dialog = useRef<HTMLDivElement>(null)
+    const activeButton = useRef<HTMLButtonElement>(null)
+    const query = command.trim().toLowerCase()
+    const commands = filterCommands(query)
 
-    const handleInputKeyDown = useCallback(
-        (e: React.KeyboardEvent<HTMLInputElement>) => {
-            if (e.key === 'ArrowDown') {
-                e.preventDefault()
-                const next = Math.min(activeIndex + 1, AVAILABLE_COMMANDS.length - 1)
-                setActiveIndex(next)
-                setCommand(AVAILABLE_COMMANDS[next])
-            } else if (e.key === 'ArrowUp') {
-                e.preventDefault()
-                const prev = Math.max(activeIndex - 1, -1)
-                setActiveIndex(prev)
-                setCommand(prev === -1 ? '' : AVAILABLE_COMMANDS[prev])
-            } else if (e.key === 'Enter' && activeIndex >= 0) {
-                e.preventDefault()
-                handleSelect(AVAILABLE_COMMANDS[activeIndex])
-            }
-        },
-        [activeIndex, handleSelect]
-    )
-
-    const handleInputChange = useCallback((value: string) => {
-        setCommand(value)
+    useLayoutEffect(() => {
+        const previous = document.activeElement
+        dialog.current?.querySelector('input')?.focus()
+        return () => {
+            if (previous instanceof HTMLElement) previous.focus({ preventScroll: true })
+        }
     }, [])
 
-    const handleOnClick = (index: number) => {
-        setActiveIndex(index)
-        setCommand(AVAILABLE_COMMANDS[index])
+    useEffect(() => {
+        activeButton.current?.scrollIntoView({ block: 'nearest' })
+    }, [activeIndex, query])
+
+    function handleSelect(name: string) {
+        processCommand(name)
+        close()
+    }
+
+    function handleInputKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+        if (e.nativeEvent.isComposing || !commands.length) return
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault()
+            const step = e.key === 'ArrowDown' ? 1 : -1
+            setActiveIndex((index) => (index + step + commands.length) % commands.length)
+        } else if (e.key === 'Enter') {
+            e.preventDefault()
+            handleSelect(commands[activeIndex].name)
+        }
     }
 
     return (
-        <Overlay isOpen={isOpen} onClose={onCloseDialog}>
+        <Overlay isOpen onClose={close}>
             <div
+                ref={dialog}
                 className={styles.palette}
                 onClick={(e) => e.stopPropagation()}
-                onKeyDown={(e) => {
-                    if (e.key === 'Escape') onCloseDialog()
-                }}
                 role="dialog"
-                tabIndex={-1}
+                aria-label={t('title')}
             >
                 <div className={styles.searchWrapper}>
                     <span className="prompt">&#36;</span>
                     <Input
                         value={command}
-                        onChange={handleInputChange}
+                        onChange={(value) => {
+                            setCommand(value)
+                            setActiveIndex(0)
+                        }}
                         onKeyDown={handleInputKeyDown}
                         className={styles.input}
                     />
                 </div>
                 <div className={styles.list}>
-                    {AVAILABLE_COMMANDS.map((cmd, index) => (
+                    {commands.map(({ id, name }, index) => (
                         <button
-                            key={cmd}
+                            key={id}
                             type="button"
                             className={`${styles.item} ${index === activeIndex ? styles.itemActive : ''}`}
-                            onClick={() => handleOnClick(index)}
+                            ref={index === activeIndex ? activeButton : null}
+                            onClick={() => handleSelect(name)}
                         >
-                            <span className={styles.name}>{t(`commands.${cmd}`)}</span>
-                            <span className={styles.description}>{t(`commandsDesc.${cmd}`)}</span>
+                            <span className={styles.name}>{name}</span>
+                            <span className={styles.description}>{t(`commandsDesc.${id}`)}</span>
                         </button>
                     ))}
                 </div>

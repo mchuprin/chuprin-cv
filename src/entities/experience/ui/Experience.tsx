@@ -1,6 +1,6 @@
-import { Locale, useLocale } from 'next-intl'
-import { classNames } from '@_shared/lib/classNames/classNames'
-import TerminalSection from '@_shared/ui/terminal-section'
+import { useLocale } from 'next-intl'
+import { classNames } from '@_shared/lib/classNames'
+import { TerminalSection } from '@_shared/ui/terminal-section'
 import { Card } from '@_shared/ui/card'
 import { EXPERIENCE_DATA, STACK_LABEL } from '../model/constants'
 import styles from './Experience.module.scss'
@@ -10,7 +10,7 @@ interface ExperienceProps {
 }
 
 export const Experience = ({ className }: ExperienceProps) => {
-    const locale = useLocale() as Locale
+    const locale = useLocale()
 
     return (
         <div className={classNames('t-content', {}, [className])}>

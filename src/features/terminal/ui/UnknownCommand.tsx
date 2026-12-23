@@ -1,5 +1,5 @@
-import { classNames } from '@_shared/lib/classNames/classNames'
-import TerminalSection from '@_shared/ui/terminal-section'
+import { classNames } from '@_shared/lib/classNames'
+import { TerminalSection } from '@_shared/ui/terminal-section'
 
 interface UnknownCommandProps {
     command?: string

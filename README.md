@@ -7,7 +7,8 @@
 <p align="center">
   <a href="https://mchuprin.github.io/chuprin-cv/">Live Demo</a> ·
   <a href="#-getting-started">Getting Started</a> ·
-  <a href="#-approach--decisions">Architecture</a>
+  <a href="#-approach--decisions">Architecture</a> ·
+  <a href="ROADMAP.md">Roadmap (RU)</a>
 </p>
 
 <p align="center">

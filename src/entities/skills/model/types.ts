@@ -1,4 +1,6 @@
+import type { Messages } from 'next-intl'
+
 export interface SkillCategory {
-    key: string
+    key: keyof Messages['skills']['categories']
     items: string[]
 }

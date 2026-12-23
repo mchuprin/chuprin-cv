@@ -1,1 +1,1 @@
-export { Footer as default } from './ui/Footer'
+export { Footer } from './ui/Footer'

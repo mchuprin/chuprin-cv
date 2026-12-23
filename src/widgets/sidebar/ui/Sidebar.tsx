@@ -1,11 +1,10 @@
 'use client'
 import { useTranslations } from 'next-intl'
-import Navlink from '@_shared/ui/navlink'
-import { useActiveComponents } from '@_shared/lib/contexts/activeComponents'
-import { DownloadButton } from '@_entities/cv'
-import { SECTIONS } from '@_shared/model/constants'
+import { Navlink } from '@_shared/ui/navlink'
+import { DownloadButton } from '@_features/download-cv'
+import { SECTIONS, useActiveComponents } from '@_entities/section'
 import styles from './Sidebar.module.scss'
-import { classNames } from '@_shared/lib/classNames/classNames'
+import { classNames } from '@_shared/lib/classNames'
 
 interface SidebarProps {
     className?: string

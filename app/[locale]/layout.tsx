@@ -1,8 +1,10 @@
-import { DefaultLayout } from '@_app/layouts/ui/default/DefaultLayout'
-import { AppProviders } from '@_app/providers/AppProviders'
+import { DefaultLayout } from '@_app/layouts'
+import { AppProviders } from '@_app/providers'
 import { getMessages, setRequestLocale } from 'next-intl/server'
-import { routing, type Locale } from '@_shared/config/i18n/routing'
-import { OG_LOCALES, SITE_URL } from '@_shared/model/constants'
+import { hasLocale } from 'next-intl'
+import { notFound } from 'next/navigation'
+import { routing } from '@_shared/config'
+import { OG_IMAGE, OG_LOCALES, SITE_URL } from '@_shared/model'
 
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Inter } from "next/font/google";
@@ -26,6 +28,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
   const messages = await getMessages({ locale });
   const { title, description } = messages.meta;
   const url = `/${locale}/`;
@@ -43,14 +46,16 @@ export async function generateMetadata({
     },
     openGraph: {
       type: "profile",
-      locale: OG_LOCALES[locale as Locale],
+      locale: OG_LOCALES[locale],
       url,
       siteName: title,
+      images: [OG_IMAGE],
       title,
       description,
     },
     twitter: {
       card: "summary_large_image",
+      images: [OG_IMAGE],
       title,
       description,
     },
@@ -73,6 +78,7 @@ export default async function RootLayout({
   params: Promise<{ locale: string }>;
 }>) {
   const { locale } = await params
+  if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
   const messages = await getMessages()
 

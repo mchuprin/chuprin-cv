@@ -1,1 +1,1 @@
-export { Sidebar as default } from './ui/Sidebar'
+export { Sidebar } from './ui/Sidebar'

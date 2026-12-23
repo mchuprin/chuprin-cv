@@ -1,32 +1,31 @@
-import { useState, useRef, useEffect, useLayoutEffect, useCallback, RefObject } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 
-interface UseCustomCursorProps {
-    inputRef: RefObject<HTMLInputElement | null>
-    value: string
-}
-
-export function useCustomCursor({ inputRef, value }: UseCustomCursorProps) {
+export function useCustomCursor(value: string) {
+    const inputRef = useRef<HTMLInputElement>(null)
     const measureRef = useRef<HTMLSpanElement>(null)
-    const [caretLeft, setCaretLeft] = useState(0)
-    const [cursorPos, setCursorPos] = useState(0)
+    const caretRef = useRef<HTMLSpanElement>(null)
 
-    const measureCaret = useCallback(() => {
-        if (measureRef.current) {
-            setCaretLeft(measureRef.current.offsetWidth)
-        }
-    }, [])
+    function syncCursor() {
+        const input = inputRef.current
+        const measure = measureRef.current
+        const caret = caretRef.current
+        if (!input || !measure || !caret) return
 
-    useEffect(() => {
-        inputRef.current?.focus()
-        measureCaret()
-    }, [inputRef, value, cursorPos, measureCaret])
+        caret.hidden = input.selectionStart !== input.selectionEnd
+        measure.textContent = input.value.slice(0, input.selectionStart ?? 0)
+        caret.style.left = `${measure.getBoundingClientRect().width - input.scrollLeft}px`
+    }
 
     useLayoutEffect(() => {
-        if (inputRef.current) {
-            inputRef.current.selectionStart = cursorPos
-            inputRef.current.selectionEnd = cursorPos
-        }
-    }, [inputRef, cursorPos])
+        syncCursor()
+        const measure = measureRef.current
+        if (!measure) return
+        const observer = new ResizeObserver(syncCursor)
+        observer.observe(measure)
+        return () => observer.disconnect()
+    }, [])
 
-    return { measureRef, caretLeft, cursorPos, setCursorPos }
+    useLayoutEffect(syncCursor, [value])
+
+    return { inputRef, measureRef, caretRef, syncCursor }
 }
