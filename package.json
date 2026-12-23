@@ -7,7 +7,11 @@
         "build": "next build",
         "start": "next start",
         "lint": "eslint .",
-        "lint:fsd": "steiger ./src"
+        "lint:fsd": "steiger ./src",
+        "typecheck": "next typegen && tsc --noEmit",
+        "format:check": "prettier --check \"src/**/*.{ts,tsx,scss,json}\" \"app/**/*.{ts,tsx}\" \"tests/**/*.ts\" \"*.config.{ts,mjs}\" \".github/workflows/*.yml\"",
+        "test": "vitest run",
+        "test:e2e": "playwright test"
     },
     "dependencies": {
         "next": "16.2.10",
@@ -18,14 +22,21 @@
     },
     "devDependencies": {
         "@feature-sliced/steiger-plugin": "^0.6.0",
+        "@playwright/test": "1.62.1",
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
         "@types/node": "^20",
         "@types/react": "^19",
         "@types/react-dom": "^19",
         "eslint": "^9",
         "eslint-config-next": "16.2.10",
         "eslint-config-prettier": "^10.1.8",
+        "jsdom": "^26.1.0",
         "prettier": "3.9.4",
         "steiger": "^0.5.13",
-        "typescript": "^5"
-    }
+        "typescript": "^5",
+        "vite": "^7.3.8",
+        "vitest": "^4.1.12"
+    },
+    "packageManager": "pnpm@10.10.0"
 }

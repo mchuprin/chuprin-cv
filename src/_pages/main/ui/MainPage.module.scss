@@ -11,6 +11,10 @@
     flex: 1;
     overflow-y: auto;
 
+    @media (prefers-reduced-motion: no-preference) {
+        scroll-behavior: smooth;
+    }
+
     & > *:not(:last-child) {
         margin-bottom: 1rem;
     }

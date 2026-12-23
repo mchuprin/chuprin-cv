@@ -1,20 +1,10 @@
 'use client'
 
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect } from 'react'
 import { useTranslations } from 'next-intl'
 import styles from './AppLoading.module.scss'
 import { classNames } from '@_shared/lib/classNames'
-
-const BOOT_LINES = [
-    { delay: 0, text: 'BIOS v2.4.1  ·  VOID SYSTEMS INC.' },
-    { delay: 320, text: '[OK] Initializing memory subsystem      ... 8192 MB' },
-    { delay: 580, text: '[OK] Loading kernel modules              ... done' },
-    { delay: 820, text: '[OK] Mounting encrypted filesystem       ... done' },
-    { delay: 1060, text: '[OK] Starting network daemon             ... done' },
-    { delay: 1280, text: '[OK] Establishing secure channel         ... done' },
-    { delay: 1500, text: '[OK] Loading user profile: chuprin        ... done' },
-    { delay: 1720, text: '[OK] System ready' }
-]
+import { BOOT_LINES, type BootPhase } from '@_shared/model'
 
 interface AppLoadingProps {
     logo: string
@@ -23,64 +13,31 @@ interface AppLoadingProps {
 
 export const AppLoading = ({ onDone, logo }: AppLoadingProps) => {
     const t = useTranslations('loading')
-    const [phase, setPhase] = useState<'crt' | 'boot' | 'bar' | 'exit'>('crt')
+    const [phase, setPhase] = useState<BootPhase>('crt')
     const [lines, setLines] = useState<string[]>([])
     const [barPct, setBarPct] = useState(0)
-    const skipped = useRef(false)
 
-    const finish = useCallback(() => {
-        if (skipped.current) return
-        skipped.current = true
-        setPhase('exit')
-        setTimeout(onDone, 600)
+    useEffect(() => {
+        const timers = [setTimeout(() => setPhase('boot'), 480)]
+        for (const { delay, text } of BOOT_LINES) {
+            timers.push(setTimeout(() => setLines((prev) => [...prev, text]), 480 + delay))
+        }
+        const start = 480 + BOOT_LINES[BOOT_LINES.length - 1].delay + 280
+        timers.push(setTimeout(() => setPhase('bar'), start))
+        for (let step = 1; step <= 10; step++) {
+            timers.push(setTimeout(() => setBarPct(step * 10), start + step * 60))
+        }
+        timers.push(setTimeout(() => setPhase('exit'), start + 900))
+        timers.push(setTimeout(onDone, start + 1500))
+        return () => timers.forEach(clearTimeout)
     }, [onDone])
 
-    useEffect(() => {
-        const timer = setTimeout(() => setPhase('boot'), 480)
-        return () => clearTimeout(timer)
-    }, [])
-
-    useEffect(() => {
-        if (phase !== 'boot') return
-        const timers = BOOT_LINES.map(({ delay, text }) =>
-            setTimeout(() => {
-                setLines((l) => [...l, text])
-                if (text === '[OK] System ready') {
-                    setTimeout(() => setPhase('bar'), 280)
-                }
-            }, delay)
-        )
-        return () => timers.forEach(clearTimeout)
-    }, [phase])
-
-    useEffect(() => {
-        if (phase !== 'bar') return
-        let pct = 0
-        const tick = setInterval(() => {
-            pct += Math.random() * 14 + 4
-            if (pct >= 100) {
-                pct = 100
-                clearInterval(tick)
-                setTimeout(finish, 300)
-            }
-            setBarPct(Math.min(pct, 100))
-        }, 60)
-        return () => clearInterval(tick)
-    }, [phase, finish])
-
-    useEffect(() => {
-        const h = (e: KeyboardEvent) => {
-            if (e.key === 'Enter' || e.key === ' ') finish()
-        }
-        window.addEventListener('keydown', h)
-        return () => window.removeEventListener('keydown', h)
-    }, [finish])
-
-    const isExiting = phase === 'exit'
-
     return (
-        <button type="button" onClick={finish} className={classNames(styles.root, {[styles.exiting]: isExiting})}>
-            <div className={classNames(styles.screen, {[styles.crt]: phase === 'crt'}, [])}>
+        <div className={classNames(styles.root, { [styles.exiting]: phase === 'exit' })}>
+            <div
+                aria-hidden="true"
+                className={classNames(styles.screen, { [styles.crt]: phase === 'crt' })}
+            >
                 <pre className={`ascii-logo ${styles.logo}`}>{logo}</pre>
 
                 <div className={styles.lines}>
@@ -111,9 +68,10 @@ export const AppLoading = ({ onDone, logo }: AppLoadingProps) => {
                         </div>
                     </div>
                 )}
-
-                <div className={styles.skipHint}>{t('skipHint')}</div>
             </div>
-        </button>
+            <button type="button" className={styles.skip} onClick={onDone} autoFocus>
+                {t('skip')}
+            </button>
+        </div>
     )
 }

@@ -167,7 +167,7 @@ Three breakpoints:
 ### Prerequisites
 
 - Node.js 22+
-- pnpm 9+
+- pnpm 10.10.0
 
 ### Development
 
@@ -187,28 +187,30 @@ pnpm build
 # Output → out/
 ```
 
-### Lint
+### Checks
 
 ```bash
-pnpm lint        # ESLint
-pnpm lint:fsd    # Feature-Sliced Design linter (Steiger)
+pnpm typecheck
+pnpm lint --max-warnings 0
+pnpm format:check
+pnpm lint:fsd
+pnpm test
+pnpm exec playwright install --only-shell chromium
+pnpm build
+pnpm test:e2e
 ```
+
+Playwright serves the static build from `out/`. If you set `NEXT_PUBLIC_BASE_PATH`, use the same value for the build and the tests.
 
 ### Resume PDF
 
 Place your PDF resume files in `public/cv/`:
-- `public/cv/Максим_Чуприн_CV.pdf` — Russian version
+- `public/cv/Maksim_Chuprin_CV_ru.pdf` — Russian version
 - `public/cv/Maksim_Chuprin_CV.pdf` — English version
 
 ## Deployment
 
-The project deploys automatically to GitHub Pages on every push to `main`.
-
-**Workflow:**
-1. Push to `main`
-2. GitHub Actions installs deps with pnpm
-3. Builds static export (`next build` with `output: 'export'`)
-4. Deploys `out/` directory to GitHub Pages
+For pull requests and pushes to `main`, GitHub Actions checks types, linting, formatting and FSD, runs Vitest, builds the site and tests the export in Chromium. Only successful pushes to `main` publish the tested `out/` directory to GitHub Pages.
 
 Base path: `/chuprin-cv`
 

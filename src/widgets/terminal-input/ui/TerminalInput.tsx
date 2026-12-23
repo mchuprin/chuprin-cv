@@ -16,7 +16,13 @@ export const TerminalInput = ({ className }: TerminalInputProps) => {
 
     const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
         if (event.nativeEvent.isComposing) return
-        if (event.key === 'Tab' && !event.shiftKey && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        if (
+            event.key === 'Tab' &&
+            !event.shiftKey &&
+            !event.ctrlKey &&
+            !event.metaKey &&
+            !event.altKey
+        ) {
             const completion = completeCommand(command)
             if (completion) {
                 event.preventDefault()

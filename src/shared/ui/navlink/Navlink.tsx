@@ -26,6 +26,7 @@ export const Navlink = ({
     return (
         <button
             type="button"
+            aria-current={isActive ? 'true' : undefined}
             className={classNames(
                 styles.Navlink,
                 { [styles.active]: isActive, [styles.horizontal]: variant === 'horizontal' },
@@ -33,7 +34,9 @@ export const Navlink = ({
             )}
             onClick={onClick}
         >
-            <span className={styles.indicator}>&#9654;</span>
+            <span aria-hidden="true" className={styles.indicator}>
+                &#9654;
+            </span>
             {label}
         </button>
     )

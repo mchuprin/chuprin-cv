@@ -22,7 +22,9 @@ export const Projects = ({ className }: ProjectsProps) => {
                         <Card key={p.name}>
                             <div className={styles.cardHeader}>
                                 <span className={styles.permissions}>drwxr-xr-x</span>
-                                <span className={classNames(styles.name, {}, ['t-value'])}>{p.name}/</span>
+                                <span className={classNames(styles.name, {}, ['t-value'])}>
+                                    {p.name}/
+                                </span>
                                 <span className={styles.meta}>
                                     {p.lang} · {p.year}
                                 </span>

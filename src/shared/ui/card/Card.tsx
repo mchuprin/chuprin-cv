@@ -8,7 +8,5 @@ interface CardProps {
 }
 
 export const Card = ({ children, className }: CardProps) => (
-    <div className={classNames(styles.card, {}, [className])}>
-        {children}
-    </div>
+    <div className={classNames(styles.card, {}, [className])}>{children}</div>
 )

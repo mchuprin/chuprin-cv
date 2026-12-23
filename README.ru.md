@@ -167,7 +167,7 @@ app/                       # Корень App Router (Next.js)
 ### Требования
 
 - Node.js 22+
-- pnpm 9+
+- pnpm 10.10.0
 
 ### Разработка
 
@@ -187,28 +187,30 @@ pnpm build
 # Выход → out/
 ```
 
-### Линтеры
+### Проверки
 
 ```bash
-pnpm lint        # ESLint
-pnpm lint:fsd    # Feature-Sliced Design linter (Steiger)
+pnpm typecheck
+pnpm lint --max-warnings 0
+pnpm format:check
+pnpm lint:fsd
+pnpm test
+pnpm exec playwright install --only-shell chromium
+pnpm build
+pnpm test:e2e
 ```
+
+Playwright запускает локальный сервер для готовой сборки из `out/`. Если задан `NEXT_PUBLIC_BASE_PATH`, используйте одинаковое значение при сборке и запуске тестов.
 
 ### PDF-резюме
 
 Разместите PDF-файлы резюме в `public/cv/`:
-- `public/cv/Максим_Чуприн_CV.pdf` — русская версия
+- `public/cv/Maksim_Chuprin_CV_ru.pdf` — русская версия
 - `public/cv/Maksim_Chuprin_CV.pdf` — английская версия
 
 ## Деплой
 
-Проект автоматически деплоится на GitHub Pages при каждом пуше в `main`.
-
-**Процесс:**
-1. Пуш в `main`
-2. GitHub Actions устанавливает зависимости через pnpm
-3. Собирает статический экспорт (`next build` с `output: 'export'`)
-4. Деплоит папку `out/` на GitHub Pages
+GitHub Actions проверяет типы, ESLint, форматирование и FSD, запускает Vitest, собирает сайт и проверяет его в Chromium. Проверки выполняются для пул-реквестов в `main` и пушей в эту ветку. После успешного пуша в `main` на GitHub Pages публикуется проверенная сборка из `out/`.
 
 Base path: `/chuprin-cv`
 

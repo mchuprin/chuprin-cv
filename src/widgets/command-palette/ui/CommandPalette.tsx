@@ -84,6 +84,7 @@ function PaletteDialog() {
                 <div className={styles.searchWrapper}>
                     <span className="prompt">&#36;</span>
                     <Input
+                        label={t('search')}
                         value={command}
                         onChange={(value) => {
                             setCommand(value)

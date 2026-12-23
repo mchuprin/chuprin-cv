@@ -1,5 +1,6 @@
 'use client'
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import { useBoot } from '../../lib/useBoot'
 import { AppLoading } from '@_shared/ui/app-loading'
 import { Header } from '@_widgets/header'
 import { HorizontalTabs } from '@_widgets/horizontal-tabs'
@@ -16,14 +17,17 @@ interface DefaultLayoutProps {
 }
 
 export const DefaultLayout = ({ children }: DefaultLayoutProps) => {
-    const [booted, setBooted] = useState(false)
+    const { ready, showIntro, finish } = useBoot()
 
     return (
         <>
             <div className="viewport-glare" />
             <div className="scanlines" />
-            {!booted && <AppLoading logo={ASCII_LOGO} onDone={() => setBooted(true)} />}
-            <div className={classNames(styles.default, { [styles.hidden]: !booted }, [])}>
+            {showIntro && <AppLoading logo={ASCII_LOGO} onDone={finish} />}
+            <div
+                inert={showIntro}
+                className={classNames(styles.default, { [styles.hidden]: !ready })}
+            >
                 <Header logo={ASCII_LOGO} />
 
                 <div className={styles.content}>
@@ -32,11 +36,11 @@ export const DefaultLayout = ({ children }: DefaultLayoutProps) => {
 
                     <div className={styles.mainWrapper}>
                         <main className={styles.main}>{children}</main>
-                        <TerminalInput className={styles.desktopOnly} />
+                        {ready && <TerminalInput className={styles.desktopOnly} />}
                     </div>
                 </div>
 
-                <CommandPalette />
+                {ready && <CommandPalette />}
                 <Footer className={styles.notMobileOnly} />
             </div>
         </>

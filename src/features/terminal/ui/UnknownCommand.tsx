@@ -10,9 +10,7 @@ export const UnknownCommand = ({ command = '', className }: UnknownCommandProps)
     return (
         <div className={classNames('t-content', {}, [className])}>
             <TerminalSection text={command}>
-                <div className="t-error">
-                    {`command not found: ${command}`}
-                </div>
+                <div className="t-error">{`command not found: ${command}`}</div>
             </TerminalSection>
         </div>
     )

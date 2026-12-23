@@ -34,10 +34,13 @@ export const HorizontalTabs = ({ className }: HorizontalTabsProps) => {
                         <button
                             key={section}
                             type="button"
+                            aria-current={isActive ? 'true' : undefined}
                             className={classNames(styles.tab, { [styles.active]: isActive })}
                             onClick={() => selectSection(section)}
                         >
-                            <span className={styles.icon}>{ICONS[section]}</span>
+                            <span aria-hidden="true" className={styles.icon}>
+                                {ICONS[section]}
+                            </span>
                             <span className={styles.label}>{section.toUpperCase()}</span>
                         </button>
                     )

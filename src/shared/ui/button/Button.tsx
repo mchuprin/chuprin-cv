@@ -11,18 +11,30 @@ interface ButtonBaseProps {
     disabled?: boolean
 }
 
-type ButtonAsButton = ButtonBaseProps & ButtonHTMLAttributes<HTMLButtonElement> & {
-    href?: undefined
-}
+type ButtonAsButton = ButtonBaseProps &
+    ButtonHTMLAttributes<HTMLButtonElement> & {
+        href?: undefined
+    }
 
-type ButtonAsLink = ButtonBaseProps & AnchorHTMLAttributes<HTMLAnchorElement> & {
-    href: string
-}
+type ButtonAsLink = ButtonBaseProps &
+    AnchorHTMLAttributes<HTMLAnchorElement> & {
+        href: string
+    }
 
 type ButtonProps = ButtonAsButton | ButtonAsLink
 
-export const Button = ({ children, className, variant = 'default', disabled, ...rest }: ButtonProps) => {
-    const classes = classNames(styles.btn, { [styles[variant]]: true, [styles.disabled]: disabled }, [className])
+export const Button = ({
+    children,
+    className,
+    variant = 'default',
+    disabled,
+    ...rest
+}: ButtonProps) => {
+    const classes = classNames(
+        styles.btn,
+        { [styles[variant]]: true, [styles.disabled]: disabled },
+        [className]
+    )
 
     if ('href' in rest && rest.href !== undefined) {
         const { href, ...anchorRest } = rest

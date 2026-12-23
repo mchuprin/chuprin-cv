@@ -9,3 +9,5 @@ declare module 'next-intl' {
         Messages: typeof messages
     }
 }
+
+export type BootPhase = 'crt' | 'boot' | 'bar' | 'exit'

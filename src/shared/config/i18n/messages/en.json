@@ -30,7 +30,8 @@
             "help": "Show available commands",
             "cv": "Download CV",
             "clear": "Clear terminal"
-        }
+        },
+        "search": "Search commands"
     },
     "resume": {
         "button": "CV.pdf"
@@ -41,11 +42,12 @@
         "connected": "CONNECTED"
     },
     "input": {
-        "placeholder":"type a command..."
+        "placeholder": "type a command...",
+        "label": "Terminal command"
     },
     "loading": {
         "interface": "Loading interface",
-        "skipHint": "PRESS SPACE OR CLICK TO SKIP"
+        "skip": "Skip intro"
     },
     "meta": {
         "title": "Maks Chuprin",

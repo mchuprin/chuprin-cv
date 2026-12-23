@@ -9,11 +9,20 @@ interface InputProps {
     onChange: (value: string) => void
     onKeyDown?: (event: React.KeyboardEvent<HTMLInputElement>) => void
     autoFocus?: boolean
+    label?: string
     placeholder?: string
     className?: string
 }
 
-export const Input = ({ value, onChange, onKeyDown, placeholder, className, autoFocus }: InputProps) => {
+export const Input = ({
+    value,
+    onChange,
+    onKeyDown,
+    placeholder,
+    className,
+    autoFocus,
+    label
+}: InputProps) => {
     const t = useTranslations('input')
     const { inputRef, measureRef, caretRef, syncCursor } = useCustomCursor(value)
 
@@ -22,7 +31,7 @@ export const Input = ({ value, onChange, onKeyDown, placeholder, className, auto
             <input
                 ref={inputRef}
                 autoFocus={autoFocus}
-                aria-label={t('placeholder')}
+                aria-label={label || t('label')}
                 placeholder={placeholder || t('placeholder')}
                 value={value}
                 onChange={(event) => onChange(event.target.value)}

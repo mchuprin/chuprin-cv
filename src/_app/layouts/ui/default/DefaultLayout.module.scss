@@ -8,9 +8,10 @@
     background: var(--background);
 }
 
-.hidden {
-    opacity: 0;
-    pointer-events: none;
+@media (scripting: enabled) {
+    .hidden {
+        visibility: hidden;
+    }
 }
 
 .desktopOnly {

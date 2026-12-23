@@ -1,38 +1,57 @@
-name: Deploy to GitHub Pages
+name: Check and deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build-and-deploy:
+  check:
     runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_BASE_PATH: /chuprin-cv
+      NEXT_PUBLIC_SITE_URL: https://mchuprin.github.io/chuprin-cv
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
-        with:
-          version: 9
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint --max-warnings 0
+      - run: pnpm format:check
+      - run: pnpm lint:fsd
+      - run: pnpm test
       - run: pnpm build
-        env:
-          NEXT_PUBLIC_BASE_PATH: /chuprin-cv
-          NEXT_PUBLIC_SITE_URL: https://mchuprin.github.io/chuprin-cv
-      - uses: actions/configure-pages@v5
+      - run: pnpm exec playwright install --with-deps --only-shell chromium
+      - run: pnpm test:e2e
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name == 'push'
         with:
           path: out
+
+  deploy:
+    needs: check
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
       - id: deployment
         uses: actions/deploy-pages@v4

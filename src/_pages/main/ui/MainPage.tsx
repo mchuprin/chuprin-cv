@@ -37,10 +37,10 @@ export const MainPage = ({ className }: MainPageProps) => {
         if (container) {
             const lastChild = container.lastElementChild
             if (lastChild) {
-                lastChild.scrollIntoView({ behavior: 'smooth', block: 'end' })
+                lastChild.scrollIntoView({ block: sections.length === 1 ? 'start' : 'end' })
             }
         }
-    }, [sections.length])
+    }, [sections])
 
     return (
         <div className={classNames(styles.main, {}, [className])}>

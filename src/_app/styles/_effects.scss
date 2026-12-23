@@ -27,9 +27,34 @@
 }
 
 @keyframes scanlines-jitter {
-    0%   { background-position: 0 0; opacity: 1; }
-    25%  { background-position: 0 3px; opacity: 0.85; }
-    50%  { background-position: 0 -1px; opacity: 0.95; }
-    75%  { background-position: 0 1px; opacity: 0.88; }
-    100% { background-position: 0 0; opacity: 1; }
+    0% {
+        background-position: 0 0;
+        opacity: 1;
+    }
+    25% {
+        background-position: 0 3px;
+        opacity: 0.85;
+    }
+    50% {
+        background-position: 0 -1px;
+        opacity: 0.95;
+    }
+    75% {
+        background-position: 0 1px;
+        opacity: 0.88;
+    }
+    100% {
+        background-position: 0 0;
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
 }

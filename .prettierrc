@@ -3,5 +3,8 @@
   "singleQuote": true,
   "tabWidth": 2,
   "trailingComma": "none",
-  "printWidth": 100
+  "printWidth": 100,
+  "overrides": [
+    { "files": ["src/**", "tests/**", "*.config.{ts,mjs}"], "options": { "tabWidth": 4 } }
+  ]
 }

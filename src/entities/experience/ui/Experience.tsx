@@ -30,14 +30,19 @@ export const Experience = ({ className }: ExperienceProps) => {
                                         {locale === 'en' ? job.location : job.locationRu}
                                     </span>
                                 </div>
-                                <p className={classNames(styles.company, {}, ['t-value'])}>{job.company}</p>
-                                <p className='t-value'>
-                                    {locale === 'en' ? job.desc : job.descRu}
+                                <p className={classNames(styles.company, {}, ['t-value'])}>
+                                    {job.company}
                                 </p>
+                                <p className="t-value">{locale === 'en' ? job.desc : job.descRu}</p>
                                 <ul className={styles.achievements}>
                                     {(locale === 'en' ? job.achievements : job.achievementsRu).map(
                                         (achievement) => (
-                                            <li key={achievement} className={classNames(styles.achievement, {}, ['t-value'])}>
+                                            <li
+                                                key={achievement}
+                                                className={classNames(styles.achievement, {}, [
+                                                    't-value'
+                                                ])}
+                                            >
                                                 {achievement}
                                             </li>
                                         )

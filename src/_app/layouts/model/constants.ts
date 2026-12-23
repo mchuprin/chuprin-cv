@@ -5,3 +5,6 @@ export const ASCII_LOGO = `
 ██║     ██╔══██║██║   ██║██╔═══╝ ██╔══██╗██║██║╚██╗██║    ██║     ╚██╗ ██╔╝
 ╚██████╗██║  ██║╚██████╔╝██║     ██║  ██║██║██║ ╚████║    ╚██████╗ ╚████╔╝
  ╚═════╝╚═╝  ╚═╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝╚═╝╚═╝  ╚═══╝     ╚═════╝  ╚═══╝  `
+
+export const BOOT_SESSION_KEY = 'chuprin-cv:booted'
+export const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'

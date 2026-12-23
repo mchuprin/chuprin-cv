@@ -19,12 +19,20 @@ export const Whoami = ({ className }: WhoamiProps) => {
                     <div key={label} className="t-row">
                         <span className="t-label">{isEn ? label : labelRu}</span>
                         {/* className={status ? 't-status' : 't-value'} */}
-                        <span className={classNames(styles.desc, {'t-value': !status, 't-status': status}, [])}>
+                        <span
+                            className={classNames(
+                                styles.desc,
+                                { 't-value': !status, 't-status': status },
+                                []
+                            )}
+                        >
                             {isEn ? value : valueRu}
                         </span>
                     </div>
                 ))}
-                <div className={classNames(styles.summary, {}, ['t-value'])}>{isEn ? BIO.en : BIO.ru}</div>
+                <div className={classNames(styles.summary, {}, ['t-value'])}>
+                    {isEn ? BIO.en : BIO.ru}
+                </div>
             </TerminalSection>
         </div>
     )
